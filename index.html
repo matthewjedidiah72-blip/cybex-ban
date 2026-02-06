@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JEDIXSOLOS WHATSAPP UNBAN TOOL</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px;
+    }
+
+    .container {
+      border: 2px solid #0f0;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.8em;
+    }
+
+    label {
+      margin-top: 15px;
+      display: block;
+      font-weight: bold;
+    }
+
+    select, input, textarea, button {
+      width: 100%;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      background-color: #000;
+      color: #0f0;
+      border: 1px solid #0f0;
+      padding: 10px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    button {
+      background-color: #0f0;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .channel-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .channel-buttons a {
+      text-align: center;
+      background-color: #0f0;
+      color: #000;
+      padding: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      border: 1px solid #0f0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #0f0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>JEDIXSOLOS WHATSAPP UNBAN TOOL</h1>
+
+    <label>ENTER YOUR NUMBER:</label>
+    <input type="text" id="number" placeholder="+255612076800">
+
+    <label>SELECT UNBAN OPTION:</label>
+    <select id="unban-option" onchange="updatePrompt()">
+      <option value="permanent">PERMANENT UNBANNED</option>
+      <option value="temporary">TEMPORARY UNBAN REVIEW</option>
+    </select>
+
+    <label>SELECT PROMPT:</label>
+    <textarea id="prompt" rows="10"></textarea>
+
+    <button onclick="sendUnbanRequest()">SEND UNBAN REQUEST</button>
+
+    <p style="text-align:center;">
+      DEVELOPED BY CYBEX TECH | © 2026<br>
+      ALL SYSTEMS OPERATIONAL
+    </p>
+
+    <div class="channel-buttons">
+      <a href="#" target="_blank">CHANNEL 1</a>
+      <a href="#" target="_blank">CHANNEL 2</a>
+    </div>
+  </div>
+
+  <footer>
+    POWERED BY JEDIXSOLOS
+  </footer>
+
+<script>
+function updatePrompt() {
+  const option = document.getElementById('unban-option').value;
+  const promptField = document.getElementById('prompt');
+
+  if (option === 'permanent') {
+    promptField.value =
+`Dear WhatsApp Support Team,
+
+I am writing to respectfully request the permanent unbanning of my WhatsApp account. I understand that my account may have violated certain terms, and I sincerely apologize.
+
+Please kindly review my case and restore my account.
+
+Thank you.
+
+Sincerely`;
+  } else {
+    promptField.value =
+`Dear WhatsApp Support Team,
+
+My WhatsApp account was temporarily suspended. I believe this may be a mistake.
+
+Please kindly review and reinstate my account.
+
+Thank you for your support.
+
+Best regards`;
+  }
+}
+
+function sendUnbanRequest() {
+  const number = document.getElementById('number').value;
+  const prompt = document.getElementById('prompt').value;
+
+  const subject = `Unban Request for WhatsApp Number ${number}`;
+  const body = encodeURIComponent(prompt);
+
+  const mailtoLink = `mailto:support@whatsapp.com?subject=${subject}&body=${body}`;
+  window.location.href = mailtoLink;
+}
+
+updatePrompt();
+</script>
+
+</body>
+</html>
